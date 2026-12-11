@@ -27,15 +27,21 @@ node scripts/check.mjs --pdf
 
 To preview locally, serve this folder, for example `python -m http.server 8765 --bind 127.0.0.1`, and open `http://127.0.0.1:8765/index.html?lang=th` (or `?lang=en`).
 
-## Deploy to GitHub Pages
+## Live site
 
-Deploy steps are done by the site owner.
+The site is deployed from the GitHub repo `Oscro5017/Portfolio-Resume-site` (GitHub Pages, branch `main`, `/ (root)`) at `https://oscro5017.github.io/Portfolio-Resume-site/`. Use the live URL; opening `index.html` by double-click from a browser that blocks scripts on `file://` may not work. Do NOT copy `.superpowers/` or `.claude/` into the repo.
 
-1. Create a NEW GitHub repository. To get the URL `https://oscro5017.github.io`, the repo must be named exactly `Oscro5017.github.io`.
-2. Copy the contents of this `site/` folder to be the root of that repo, so `index.html` sits at the top level, then commit and push.
-3. In the repo: Settings > Pages > Deploy from branch, `main`, `/ (root)`.
+## Updating the live site
 
-Do NOT copy `.superpowers/` or `.claude/` (they sit above `site/` and are not part of the site).
+After editing and regenerating the PDFs, copy the changed files from `D:\Work\ENG300\site` into the deployed repo folder `D:\Work\Portfolio-Resume-site` (or edit there directly), then:
+
+```
+git add -A
+git commit -m "Describe the change"
+git push
+```
+
+GitHub Pages updates in 1-2 minutes.
 
 ## Before you send applications
 
@@ -44,4 +50,4 @@ Do NOT copy `.superpowers/` or `.claude/` (they sit above `site/` and are not pa
 - Confirm the ERP screenshots contain test data and not real farm or customer records.
 - Your photo is `assets/profile.jpg` (shown on the site About section, Resume header and Portfolio cover). To remove it, delete the `photo` and `photoAlt` lines in `js/content.js`, delete the file, and remove the photo markup in `js/render.js` (`photoHtml`); then regenerate the PDFs.
 - Regenerate the PDFs after any edit (`node scripts/make-pdf.mjs`, then `node scripts/check.mjs --pdf`).
-- After deploying, you can add the website URL to the PDFs: `person.siteUrl` in `js/content.js` is already set but unused. Showing it on the Resume or Portfolio means adding a contact line in `js/render.js`, which is a code change.
+- The website URL (`person.siteUrl`) is shown as a Website contact item on the Resume and Portfolio PDFs.

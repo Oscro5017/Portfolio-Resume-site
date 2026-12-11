@@ -113,6 +113,7 @@ var UI = {
   screens: { th: 'ภาพหน้าจอ', en: 'Screens' },
   role: { th: 'บทบาท', en: 'Role' },
   github: { th: 'โค้ดบน GitHub', en: 'Code on GitHub' },
+  website: { th: 'เว็บไซต์', en: 'Website' },
   figma: { th: 'ไฟล์ Figma', en: 'Figma file' },
   newTab: { th: '(เปิดในแท็บใหม่)', en: '(opens in a new tab)' },
   otherWorks: { th: 'ผลงานอื่น', en: 'Other work' },
@@ -567,6 +568,7 @@ function renderResume(root) {
           contactItem(t(UI.email), esc(p.email)) +
           contactItem(t(UI.line), esc(p.line)) +
           contactItem('GitHub', printLink(p.github)) +
+          contactItem(t(UI.website), printLink(p.siteUrl)) +
         '</ul>' +
         '</div>' +
       '</header>' +
@@ -656,6 +658,7 @@ function renderPortfolio(root) {
       contactItem(t(UI.email), esc(p.email)) +
       contactItem(t(UI.line), esc(p.line)) +
       contactItem('GitHub', printLink(p.github)) +
+          contactItem(t(UI.website), printLink(p.siteUrl)) +
     '</ul>' +
     '</div>' + photoHtml(p, 'p-photo') +
     '</div>' +

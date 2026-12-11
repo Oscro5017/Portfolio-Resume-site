@@ -19,8 +19,7 @@ window.CONTENT = {
     // Portrait supplied by the owner (443x465). Remove these two keys to hide the photo everywhere.
     photo: 'assets/profile.jpg',
     photoAlt: { th: 'ภาพถ่ายของณัฐพงศ์ จินะปัญญา', en: 'Portrait photo of Nutthapong Chinapanya' },
-    // Planned GitHub Pages URL; not published yet.
-    siteUrl: 'https://oscro5017.github.io'
+    siteUrl: 'https://oscro5017.github.io/Portfolio-Resume-site/'
   },
   cases: [
     {
