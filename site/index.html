@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ณัฐพงศ์ จินะปัญญา · Nutthapong Chinapanya · Portfolio</title>
+  <meta name="description" content="Portfolio ของ ณัฐพงศ์ จินะปัญญา (Nutthapong Chinapanya) UX/UI Designer และ Web Developer">
+  <meta name="theme-color" content="#f3efe6">
+  <link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">ข้ามไปยังเนื้อหา / Skip to content</a>
+
+  <noscript>
+    <div class="fallback" lang="th">
+      <h1>ณัฐพงศ์ จินะปัญญา · Nutthapong Chinapanya</h1>
+      <p>หน้านี้ต้องเปิด JavaScript เพื่อแสดงผลงาน ดาวน์โหลดฉบับ PDF ได้ที่นี่</p>
+      <p lang="en">This page needs JavaScript to show the portfolio. You can download the PDFs here:</p>
+      <ul>
+        <li><a href="pdf/Resume-TH.pdf">Resume (ภาษาไทย)</a></li>
+        <li><a href="pdf/Resume-EN.pdf">Resume (English)</a></li>
+        <li><a href="pdf/Portfolio-TH.pdf">Portfolio (ภาษาไทย)</a></li>
+        <li><a href="pdf/Portfolio-EN.pdf">Portfolio (English)</a></li>
+      </ul>
+    </div>
+  </noscript>
+
+  <div class="fallback" id="load-error" role="alert" hidden>
+    <h1>ณัฐพงศ์ จินะปัญญา · Nutthapong Chinapanya</h1>
+    <p>โหลดเนื้อหาไม่สำเร็จ ดาวน์โหลดฉบับ PDF แทนได้ / The content failed to load. Please use the PDFs instead:</p>
+    <ul>
+      <li><a href="pdf/Resume-TH.pdf">Resume (ภาษาไทย)</a></li>
+      <li><a href="pdf/Resume-EN.pdf">Resume (English)</a></li>
+      <li><a href="pdf/Portfolio-TH.pdf">Portfolio (ภาษาไทย)</a></li>
+      <li><a href="pdf/Portfolio-EN.pdf">Portfolio (English)</a></li>
+    </ul>
+  </div>
+
+  <div id="app"></div>
+
+  <script src="js/content.js"></script>
+  <script src="js/render.js"></script>
+  <script>
+    (function () {
+      var app = document.getElementById('app');
+      try {
+        if (!window.CONTENT || typeof renderSite !== 'function') throw new Error('content not loaded');
+        renderSite(app);
+      } catch (e) {
+        app.innerHTML = '';
+        document.getElementById('load-error').hidden = false;
+        if (window.console) console.warn('Portfolio render failed:', e);
+      }
+    })();
+  </script>
+</body>
+</html>
