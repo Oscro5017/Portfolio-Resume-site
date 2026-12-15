@@ -272,8 +272,9 @@ function showcaseHtml(C) {
     var src = c.images[0];
     var m = imageMeta(src, c.title);
     var sel = i === heroIndex;
-    return '<div class="sc-panel" role="tabpanel" id="sc-panel-' + esc(c.id) + '" aria-labelledby="sc-tab-' + esc(c.id) + '"' +
-      (sel ? '' : ' hidden') + '>' +
+    return '<div class="sc-panel frame" role="tabpanel" id="sc-panel-' + esc(c.id) + '" aria-labelledby="sc-tab-' + esc(c.id) + '"' +
+      ' data-pos="' + ((i - heroIndex + cases.length) % cases.length) + '"' + (sel ? '' : ' inert') + '>' +
+      '<div class="frame-bar" aria-hidden="true"><i></i><i></i><i></i></div>' +
       '<div class="sc-media"><img src="' + esc(src) + '" alt="' + esc(t(m.alt)) + '"' +
         (m.w ? ' width="' + m.w + '" height="' + m.h + '"' : '') + (i === 0 ? ' fetchpriority="high"' : ' decoding="async"') + '></div>' +
       '<div class="sc-cap">' +
@@ -297,7 +298,7 @@ function showcaseHtml(C) {
     '</button>';
   }).join('');
   return '<div class="showcase">' +
-    '<div class="sc-stage"><div class="frame"><div class="frame-bar" aria-hidden="true"><i></i><i></i><i></i></div>' + panels + '</div></div>' +
+    '<div class="sc-stage">' + panels + '</div>' +
     '<div class="sc-tabs" role="tablist" aria-label="' + esc(t(UI.showcaseLabel)) + '">' + tabs + '</div>' +
   '</div>';
 }
@@ -307,13 +308,23 @@ function selectHero(root, i, focus) {
   var tabs = root.querySelectorAll('.sc-tab');
   if (!tabs.length) return;
   i = (i + tabs.length) % tabs.length;
+  var was = heroIndex;
   heroIndex = i;
   for (var k = 0; k < tabs.length; k++) {
     var on = k === i;
     tabs[k].setAttribute('aria-selected', String(on));
     tabs[k].setAttribute('tabindex', on ? '0' : '-1');
     var panel = root.querySelector('#' + tabs[k].getAttribute('aria-controls'));
-    if (panel) panel.hidden = !on;
+    if (!panel) continue;
+    panel.classList.remove('is-leaving');
+    panel.setAttribute('data-pos', String((k - i + tabs.length) % tabs.length));
+    if (on) panel.removeAttribute('inert');
+    else panel.setAttribute('inert', '');
+    /* The card that was on top slides aside, then tucks in behind the others. */
+    if (k === was && was !== i) {
+      void panel.offsetWidth; /* restart the animation on quick repeat clicks */
+      panel.classList.add('is-leaving');
+    }
   }
   if (focus) tabs[i].focus();
 }
@@ -323,6 +334,7 @@ function heroHtml(C) {
   return '<section class="hero" id="top" aria-labelledby="hero-title">' +
     '<div class="wrap hero-grid">' +
       '<div class="hero-text">' +
+        photoHtml(p, 'hero-photo') +
         '<p class="eyebrow">' + esc(t(p.internship)) + '</p>' +
         '<h1 id="hero-title"><span class="hero-name">' + esc(t(p.name)) + '</span>' +
           '<span class="hero-role">' + esc(t(p.headline)) + '</span></h1>' +
@@ -399,9 +411,6 @@ function aboutHtml(C) {
   return '<section class="section section--tint" id="about" aria-labelledby="about-title">' +
     '<div class="wrap">' +
       '<h2 id="about-title">' + esc(t(UI.about)) + '</h2>' +
-      '<div class="profile">' + photoHtml(C.person, 'profile-photo') +
-        '<div class="profile-text"><p class="profile-name">' + esc(t(C.person.name)) + '</p>' +
-        '<p class="profile-role">' + esc(t(C.person.headline)) + '</p></div></div>' +
       '<div class="about-grid">' +
         '<div class="panel panel--skills"><h3>' + esc(t(UI.skills)) + '</h3><dl class="skills">' +
           /* each group is one row: label column + chips column on a shared grid */
@@ -412,7 +421,7 @@ function aboutHtml(C) {
         '</dl></div>' +
         '<div class="panel"><h3>' + esc(t(UI.education)) + '</h3>' +
           '<p class="edu-school">' + esc(t(e.school)) + '</p>' +
-          '<p>' + esc(t(e.program)) + '</p><p class="muted">' + esc(t(e.year)) + '</p></div>' +
+          '<p>' + esc(t(e.program)) + '</p><p class="muted">' + esc(t(e.year)) + ' · <strong>' + esc(t(e.gpa)) + '</strong></p></div>' +
         '<div class="panel panel--accent"><h3>' + esc(t(UI.lookingFor)) + '</h3>' +
           '<p class="strong">' + esc(t(C.person.internship)) + '</p>' +
           '<p>' + esc(t(C.person.headline)) + '</p></div>' +
@@ -481,6 +490,20 @@ function renderSite(root) {
       var tab = ev.target && ev.target.closest ? ev.target.closest('.sc-tab') : null;
       if (tab) selectHero(siteRoot, Number(tab.getAttribute('data-i')), false);
     });
+    root.addEventListener('animationend', function (ev) {
+      if (ev.animationName === 'sc-deal') ev.target.classList.remove('is-leaving');
+    });
+    /* Swipe the top card sideways to change it (touch screens). */
+    var startX = null;
+    root.addEventListener('touchstart', function (ev) {
+      startX = ev.target.closest && ev.target.closest('.sc-stage') ? ev.touches[0].clientX : null;
+    }, { passive: true });
+    root.addEventListener('touchend', function (ev) {
+      if (startX === null) return;
+      var dx = ev.changedTouches[0].clientX - startX;
+      startX = null;
+      if (Math.abs(dx) > 40) selectHero(siteRoot, heroIndex + (dx < 0 ? 1 : -1), false);
+    }, { passive: true });
     root.addEventListener('keydown', function (ev) {
       var tab = ev.target && ev.target.closest ? ev.target.closest('.sc-tab') : null;
       if (!tab) return;
@@ -582,7 +605,7 @@ function renderResume(root) {
           return '<li><span class="k">' + esc(t(g.group)) + '</span> ' + esc(g.items.join(', ')) + '</li>';
         }).join('') + '</ul></section>' +
       '<section class="r-sec"><h2>' + esc(t(UI.education)) + '</h2>' +
-        '<p><strong>' + esc(t(e.school)) + '</strong> · ' + esc(t(e.program)) + ' · ' + esc(t(e.year)) + '</p></section>' +
+        '<p><strong>' + esc(t(e.school)) + '</strong> · ' + esc(t(e.program)) + ' · ' + esc(t(e.year)) + ' · <strong>' + esc(t(e.gpa)) + '</strong></p></section>' +
       '<section class="r-sec"><h2>' + esc(t(UI.otherWorks)) + '</h2>' +
         '<p>' + C.otherWorks.map(function (w) { return esc(w.name); }).join(' · ') +
         ' <span class="r-meta">(' + esc(shortUrl(p.github)) + ')</span></p></section>' +

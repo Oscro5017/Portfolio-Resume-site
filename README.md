@@ -11,7 +11,7 @@ All text lives in `js/content.js` (`window.CONTENT`); every string has a `th` an
 **After editing content you must run `node scripts/make-pdf.mjs` and then `node scripts/check.mjs --pdf`.** The four PDFs in `pdf/` are NOT updated automatically, and only `--pdf` confirms the Resume is still exactly 1 page.
 
 - Featured-work order: the order of `cases` in `js/content.js` (currently ERP, Flutter AR-Furniture, Agent Wallboard; chosen by the owner on 2026-12-11). It drives the site, the hero showcase, the Resume and the Portfolio. The `threeCasesInOrder` check in `scripts/check.mjs` pins the ids `erp,ar-furniture,wallboard`; update it if you reorder.
-- Internship dates: change `person.internship` (both `th` and `en`) in `js/content.js`, AND update the date strings hard-coded in the `internshipDates` check in `scripts/check.mjs` (lines 85-86: `May 2027`, `Mar 2028`, `พ.ค. 2570`, `มี.ค. 2571`), otherwise `node scripts/check.mjs` fails. Then run `node scripts/check.mjs` and `node scripts/make-pdf.mjs`.
+- Internship dates: change `person.internship` (both `th` and `en`) in `js/content.js`, AND update the date strings hard-coded in the `internshipDates` check in `scripts/check.mjs` (lines 85-86: `Jun 2027`, `Mar 2028`, `มิ.ย. 2570`, `มี.ค. 2571`), otherwise `node scripts/check.mjs` fails. Then run `node scripts/check.mjs` and `node scripts/make-pdf.mjs`.
 - No phone number: the site and the four PDFs intentionally contain no phone number (contact is email and LINE ID only, plus GitHub). The `noPhoneAnywhere` check in `scripts/check.mjs` scans every text file in this folder (and, with `--pdf`, the PDFs) and fails if a phone number appears.
 
 ## Regenerate the PDFs and check
@@ -48,6 +48,10 @@ GitHub Pages updates in 1-2 minutes.
 - Open both Figma links in a logged-out or private window; each file must be set to "Anyone with the link can view", otherwise recruiters see an access request page.
 - Open the deployed site on a phone.
 - Confirm the ERP screenshots contain test data and not real farm or customer records.
-- Your photo is `assets/profile.jpg` (shown on the site About section, Resume header and Portfolio cover). To remove it, delete the `photo` and `photoAlt` lines in `js/content.js`, delete the file, and remove the photo markup in `js/render.js` (`photoHtml`); then regenerate the PDFs.
+- Your photo is `assets/profile.jpg` (shown at the top of the website, Resume header and Portfolio cover). To remove it, delete the `photo` and `photoAlt` lines in `js/content.js`, delete the file, and remove the photo markup in `js/render.js` (`photoHtml`); then regenerate the PDFs.
 - Regenerate the PDFs after any edit (`node scripts/make-pdf.mjs`, then `node scripts/check.mjs --pdf`).
 - The website URL (`person.siteUrl`) is shown as a Website contact item on the Resume and Portfolio PDFs.
+
+## Website motion
+
+The nav indicator, fade-in and back-to-top button are in `js/effects.js` and the last block of `css/site.css`. Visitors who ask for reduced motion get none of the movement. The PDFs do not use it.

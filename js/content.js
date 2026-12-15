@@ -10,8 +10,8 @@ window.CONTENT = {
       en: 'Third-year student in the Department of Electrical Engineering, Software Engineering program. I design screens in Figma and build them in code, and I have worked with a real client on an ERP project for a hydroponic vegetable farm.'
     },
     internship: {
-      th: 'สมัครฝึกงาน/สหกิจ พ.ค. 2570 – มี.ค. 2571',
-      en: 'Seeking an internship / co-op, May 2027 – Mar 2028'
+      th: 'สมัครฝึกงาน/สหกิจ มิ.ย. 2570 – มี.ค. 2571',
+      en: 'Seeking an internship / co-op, Jun 2027 – Mar 2028'
     },
     email: 'nutthapongchinapanya.work@gmail.com',
     line: 'pluem_5017',
@@ -169,6 +169,7 @@ window.CONTENT = {
   education: {
     school: { th: 'มหาวิทยาลัยเทคโนโลยีราชมงคลล้านนา เชียงใหม่', en: 'Rajamangala University of Technology Lanna, Chiang Mai' },
     program: { th: 'แผนกวิศวกรรมไฟฟ้า หลักสูตรวิศวกรรมซอฟต์แวร์', en: 'Department of Electrical Engineering, Software Engineering program' },
-    year: { th: 'ชั้นปีที่ 3', en: 'Year 3' }
+    year: { th: 'ชั้นปีที่ 3', en: 'Year 3' },
+    gpa: { th: 'เกรดเฉลี่ย (GPA) 3.53', en: 'GPA 3.53' }
   }
 };

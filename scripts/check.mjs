@@ -63,7 +63,7 @@ run('thEnParity', () => {
   C.otherWorks.forEach((_, i) => paths.push(['otherWorks', i, 'desc']));
   need(Array.isArray(C.skills), 'skills not array');
   C.skills.forEach((_, i) => paths.push(['skills', i, 'group']));
-  for (const k of ['school', 'program', 'year']) paths.push(['education', k]);
+  for (const k of ['school', 'program', 'year', 'gpa']) paths.push(['education', k]);
   paths.push(['person', 'photoAlt']);
   for (const pa of paths) {
     const label = pa.join('.');
@@ -107,8 +107,8 @@ run('contactValues', () => {
 run('internshipDates', () => {
   need(C, 'no content');
   const i = C.person.internship;
-  need(i.en.includes('May 2027') && i.en.includes('Mar 2028'), 'EN dates');
-  need(i.th.includes('พ.ค. 2570') && i.th.includes('มี.ค. 2571'), 'TH dates');
+  need(i.en.includes('Jun 2027') && i.en.includes('Mar 2028'), 'EN dates');
+  need(i.th.includes('มิ.ย. 2570') && i.th.includes('มี.ค. 2571'), 'TH dates');
 });
 
 run('imagesExist', () => {

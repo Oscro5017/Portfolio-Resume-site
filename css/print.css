@@ -35,13 +35,13 @@
 
 /* ---------- Tokens ---------- */
 :root {
-  --bg: #f3efe6;
-  --ink: #1f1c18;
-  --muted: #5b524a;
-  --line: #ddd4c3;
-  --accent: #e8743b;      /* decorative only */
-  --accent-ink: #a8461a;  /* text */
-  --accent-soft: #f7dccb;
+  --bg: #eef6f5;
+  --ink: #132624;
+  --muted: #44605d;
+  --line: #c9dedb;
+  --accent: #14a098;      /* decorative only */
+  --accent-ink: #0f6b66;  /* text */
+  --accent-soft: #cdeae6;
   --font: 'Noto Sans Thai', system-ui, -apple-system, 'Segoe UI', 'Leelawadee UI', Tahoma, 'Helvetica Neue', Arial, sans-serif;
 }
 
@@ -55,7 +55,7 @@ body {
   font-size: 9.5pt;
   line-height: 1.5;
   color: var(--ink);
-  background: #8a857c;
+  background: #7c8886;
   overflow-wrap: anywhere;
 }
 :lang(th) body, body:lang(th) { line-height: 1.6; }
@@ -142,11 +142,11 @@ a { color: var(--accent-ink); text-decoration: none; }
 .p-tile figcaption {
   position: absolute; left: 1.5mm; bottom: 1.5mm; max-width: calc(100% - 3mm);
   padding: .4mm 1.8mm; border-radius: 1.2mm;
-  background: rgba(31, 28, 24, .84); color: #fff;
+  background: rgba(19, 38, 36, .84); color: #fff;
   font-size: 7pt; line-height: 1.35;
 }
 .p-tile figcaption b { font-weight: 700; }
-.p-tile figcaption span { color: #f3e2d4; }
+.p-tile figcaption span { color: #d4efec; }
 .p-tile figcaption span::before { content: ' \00B7  '; }
 .p-toc { display: grid; gap: 6px; }
 .p-toc li { break-inside: avoid; }
