@@ -97,12 +97,12 @@ a { color: var(--accent-ink); text-decoration: none; }
 .r-headline { font-size: 12pt; font-weight: 700; color: var(--accent-ink); }
 .r-contact { display: flex; flex-wrap: wrap; gap: 0 18px; margin-top: 3px; }
 .r-sec { margin-top: 8px; }
-.r-sec h2, .p-others h2, .p-toc-h {
+.r-sec h2, .p-others h2 {
   font-size: 10.5pt; font-weight: 700; color: var(--accent-ink); line-height: 1.3;
   border-bottom: 1px solid var(--line); padding-bottom: 1px; margin-bottom: 4px;
   text-transform: uppercase; letter-spacing: .04em;
 }
-:lang(th) .r-sec h2, :lang(th) .p-others h2, :lang(th) .p-toc-h { text-transform: none; letter-spacing: 0; }
+:lang(th) .r-sec h2, :lang(th) .p-others h2 { text-transform: none; letter-spacing: 0; }
 .r-cases { display: grid; gap: 6px; }
 .r-case h3 { font-size: 10.5pt; line-height: 1.3; }
 .r-case { break-inside: avoid; }
@@ -117,55 +117,45 @@ a { color: var(--accent-ink); text-decoration: none; }
 :lang(th) .p-kicker { text-transform: none; letter-spacing: 0; }
 .p-headline { font-size: 15pt; font-weight: 700; color: var(--accent-ink); margin-bottom: 10px; }
 .p-goal { font-size: 11pt; margin-bottom: 6px; }
-.p-contact { margin: 10px 0 16px; }
-.p-cover-top { display: flex; gap: 8mm; align-items: flex-start; }
+.p-contact { margin: 8px 0 0; }
+.p-cover-top { display: flex; gap: 8mm; align-items: flex-start; margin-bottom: 7mm; }
 .p-cover-id { flex: 1; min-width: 0; }
 .p-photo { flex: none; width: 34mm; height: 42mm; object-fit: cover; object-position: top; border-radius: 4mm; border: 1px solid var(--line); }
-/* Cover mosaic: a regular 3 x 2 grid, one column per featured project (in case order),
-   primary screen on top, second screen below. Equal tiles (3 x 60mm wide, 37.5mm tall,
-   ratio 1.6), equal 3mm gutters. Landscape screens use object-fit: cover anchored top-left
-   so headers and sidebars stay; the portrait Agent screen (9:16) is shown whole (contain)
-   on a tinted backing, like a phone screen. */
-.p-collage {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  grid-template-rows: 37.5mm 37.5mm;
-  grid-auto-flow: column;
-  gap: 3mm;
-  margin: 0 0 16px;
-}
-.p-tile { position: relative; min-width: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 2mm; background: #fff; }
-.p-tile img { width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: left top; }
-.p-tile--ar-furniture img, .p-tile--wallboard img { object-position: center top; }
-.p-tile--portrait { background: var(--accent-soft); }
-.p-tile--portrait img { object-fit: contain; object-position: center; padding: 2mm 0; }
-.p-tile figcaption {
-  position: absolute; left: 1.5mm; bottom: 1.5mm; max-width: calc(100% - 3mm);
-  padding: .4mm 1.8mm; border-radius: 1.2mm;
-  background: rgba(19, 38, 36, .84); color: #fff;
-  font-size: 7pt; line-height: 1.35;
-}
-.p-tile figcaption b { font-weight: 700; }
-.p-tile figcaption span { color: #d4efec; }
-.p-tile figcaption span::before { content: ' \00B7  '; }
-.p-toc { display: grid; gap: 6px; }
-.p-toc li { break-inside: avoid; }
 
-.p-case-head { border-bottom: 3px solid var(--accent); padding-bottom: 6px; margin-bottom: 8px; }
+/* Big screenshots: full width, fixed heights so every page fills the same way. */
+.p-shots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4mm; }
+.p-hero { min-width: 0; }
+.p-hero--lead { grid-column: 1 / -1; }
+.p-hero img, .p-shot img { display: block; width: 100%; object-fit: cover; object-position: left top; border: 1px solid var(--line); border-radius: 2mm; background: #fff; }
+.p-hero img { height: 54mm; }
+.p-hero--lead img { height: 92mm; }
+.p-hero figcaption, .p-shot figcaption { font-size: 9.5pt; color: var(--muted); margin-top: 3px; line-height: 1.35; }
+.p-hero figcaption b { color: var(--ink); }
+
+.p-case-head { border-bottom: 3px solid var(--accent); padding-bottom: 6px; margin-bottom: 5mm; }
 .p-num { color: var(--accent-ink); font-weight: 700; }
-.p-case h2 { font-size: 20pt; line-height: 1.25; }
+.p-case h2 { font-size: 22pt; line-height: 1.25; }
 .p-role { color: var(--muted); }
+.p-shot img { height: 92mm; }
+.p-shot--portrait img { object-fit: contain; object-position: center; background: var(--accent-soft); padding: 2mm 0; }
+.p-story { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6mm; margin: 5mm 0; }
+.p-step { border-top: 2px solid var(--accent); padding-top: 4px; break-inside: avoid; }
+.p-step h3 { font-size: 11pt; font-weight: 700; color: var(--accent-ink); line-height: 1.3; }
+.p-story + .p-shot img { height: 74mm; }
+.p-stack { margin-top: 4mm; border-top: 1px solid var(--line); padding-top: 4px; }
 .p-links { margin-top: 2px; }
-.p-gallery { display: flex; gap: 8px; align-items: flex-start; margin-bottom: 8px; }
-.p-shot { flex: var(--r) 1 0; min-width: 0; }
-.p-shot img { width: 100%; border: 1px solid var(--line); background: #fff; }
-.p-shot figcaption { font-size: 9.5pt; color: var(--muted); margin-top: 2px; line-height: 1.35; }
-.p-story { display: grid; gap: 5px; }
-.p-step { break-inside: avoid; }
-.p-step h3 { font-size: 10.5pt; font-weight: 700; color: var(--accent-ink); line-height: 1.3; }
-.p-stack { margin-top: 6px; border-top: 1px solid var(--line); padding-top: 4px; }
-.p-other-list { display: grid; gap: 10px; }
-.p-other-list h3 { font-size: 11pt; }
+
+.p-other-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5mm; }
+.p-other-list li { border: 1px solid var(--line); border-radius: 3mm; padding: 5mm; min-width: 0; break-inside: avoid; }
+.p-other-list h3 { font-size: 12pt; margin-bottom: 3px; }
+.p-end { margin-top: 11mm; border-top: 3px solid var(--accent); padding-top: 4mm; }
+.p-end h2 { font-size: 13pt; font-weight: 700; color: var(--accent-ink); line-height: 1.5; margin-bottom: 3mm; }
+.p-skills { display: grid; gap: 2.5mm; }
+.p-skills > div { display: grid; grid-template-columns: 46mm minmax(0, 1fr); gap: 4mm; border-bottom: 1px solid var(--line); padding-bottom: 2.5mm; }
+.p-skills dt { font-weight: 700; }
+.p-skills dd { margin: 0; }
+.p-school { font-size: 13pt; font-weight: 700; }
+.p-bye { margin-top: 14mm; text-align: center; }
 
 /* ---------- Print: exact A4 pages ---------- */
 @media print {
@@ -181,5 +171,5 @@ a { color: var(--accent-ink); text-decoration: none; }
   :lang(th) .p-others h2 { line-height: 1.7; }
 }
 
-/* The resume is printed by recruiters: plain white paper, teal only on headings and rules. */
-:root.doc-resume { --bg: #fff; }
+/* Documents are read and printed by recruiters: plain white paper, teal only on headings and rules. */
+:root.doc-white { --bg: #fff; }

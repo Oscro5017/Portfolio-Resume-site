@@ -623,28 +623,30 @@ function printFigureHtml(src, fallbackAlt) {
     '</figure>';
 }
 
-/** Cover mosaic: every featured-case image as a labelled tile (project name + truthful kind).
- *  Tile n gets class p-tile--n; print.css places them on one fixed grid. */
-function collageHtml(C) {
-  var tiles = [];
-  C.cases.forEach(function (c) {
-    (c.images || []).forEach(function (src) { tiles.push({ c: c, src: src }); });
-  });
-  return '<div class="p-collage">' + tiles.map(function (x, n) {
-    var m = imageMeta(x.src, x.c.title);
-    var portrait = m.w && m.h && m.w < m.h;
-    return '<figure class="p-tile p-tile--' + (n + 1) + (portrait ? ' p-tile--portrait' : '') + ' p-tile--' + esc(x.c.id) + '">' +
-      '<img src="' + esc(x.src) + '" alt="' + esc(t(m.alt)) + '"' + (m.w ? ' width="' + m.w + '" height="' + m.h + '"' : '') + '>' +
-      '<figcaption><b>' + esc(t(x.c.title)) + '</b>' + (m.kind ? '<span>' + esc(t(m.kind)) + '</span>' : '') + '</figcaption>' +
+/** Cover: the first screen of each featured case, the lead project large and the rest side by side. */
+function coverShotsHtml(C) {
+  return '<div class="p-shots">' + C.cases.map(function (c, i) {
+    var src = c.images[0];
+    var m = imageMeta(src, c.title);
+    return '<figure class="p-hero' + (i === 0 ? ' p-hero--lead' : '') + '">' +
+      '<img src="' + esc(src) + '" alt="' + esc(t(m.alt)) + '">' +
+      '<figcaption><b>' + (i + 1) + '. ' + esc(t(c.title)) + '</b>' + (m.kind ? ' · ' + esc(t(m.kind)) : '') + '</figcaption>' +
     '</figure>';
   }).join('') + '</div>';
 }
 
 function portfolioCaseHtml(c, i) {
-  var parts = ['problem', 'design', 'build', 'result'];
   var links = [];
   if (c.links && c.links.figma) links.push(t(UI.figma) + ' ' + printLink(c.links.figma));
   if (c.links && c.links.github) links.push(t(UI.github) + ' ' + printLink(c.links.github));
+  var shots = (c.images || []).map(function (src) {
+    var m = imageMeta(src, c.title);
+    var portrait = m.w && m.h && m.w < m.h;
+    return '<figure class="p-shot' + (portrait ? ' p-shot--portrait' : '') + '">' +
+      '<img src="' + esc(src) + '" alt="' + esc(t(m.alt)) + '">' +
+      (m.caption ? '<figcaption>' + esc(t(m.caption)) + '</figcaption>' : '') +
+    '</figure>';
+  });
   return '<section class="sheet p-case">' +
     '<header class="p-case-head">' +
       '<p class="p-num">' + esc(t(UI.caseOf)) + ' ' + (i + 1) + '</p>' +
@@ -652,10 +654,11 @@ function portfolioCaseHtml(c, i) {
       '<p class="p-role">' + esc(t(c.role)) + '</p>' +
       '<p class="p-links">' + links.join(' <span class="sep">|</span> ') + '</p>' +
     '</header>' +
-    '<div class="p-gallery">' + (c.images || []).map(function (src) { return printFigureHtml(src, c.title); }).join('') + '</div>' +
-    '<div class="p-story">' + parts.map(function (k) {
-      return '<div class="p-step"><h3>' + esc(t(UI[k])) + '</h3><p>' + esc(t(c[k])) + '</p></div>';
+    (shots[0] || '') +
+    '<div class="p-story">' + ['problem', 'design', 'result'].map(function (k) {
+      return '<div class="p-step"><h3>' + esc(t(UI[k])) + '</h3><p>' + esc(t(c.brief[k])) + '</p></div>';
     }).join('') + '</div>' +
+    shots.slice(1).join('') +
     '<p class="p-stack"><span class="k">' + esc(t(UI.stack)) + '</span> ' + esc((c.stack || []).join(' · ')) + '</p>' +
   '</section>';
 }
@@ -685,17 +688,22 @@ function renderPortfolio(root) {
     '</ul>' +
     '</div>' + photoHtml(p, 'p-photo') +
     '</div>' +
-    collageHtml(C) +
-    '<h2 class="p-toc-h">' + esc(t(UI.contents)) + '</h2>' +
-    '<ol class="p-toc">' + C.cases.map(function (c) {
-      return '<li><strong>' + esc(t(c.title)) + '</strong> ' + esc(t(c.summary)) + '</li>';
-    }).join('') + '</ol>' +
+    coverShotsHtml(C) +
   '</section>';
   var others = '<section class="sheet p-others">' +
     '<h2>' + esc(t(UI.otherWorks)) + '</h2>' +
     '<ul class="p-other-list">' + C.otherWorks.map(function (w) {
       return '<li><h3>' + esc(w.name) + '</h3><p>' + esc(t(w.desc)) + '</p><p class="r-meta">' + printLink(w.url) + '</p></li>';
     }).join('') + '</ul>' +
+    '<div class="p-end"><h2>' + esc(t(UI.skills)) + '</h2>' +
+      '<dl class="p-skills">' + C.skills.map(function (g) {
+        return '<div><dt>' + esc(t(g.group)) + '</dt><dd>' + esc(g.items.join(' · ')) + '</dd></div>';
+      }).join('') + '</dl></div>' +
+    '<div class="p-end"><h2>' + esc(t(UI.education)) + '</h2>' +
+      '<p class="p-school">' + esc(t(C.education.school)) + '</p>' +
+      '<p>' + esc(t(C.education.program)) + '</p>' +
+      '<p>' + esc(t(C.education.year)) + ' · <strong>' + esc(t(C.education.gpa)) + '</strong></p></div>' +
+    '<p class="p-bye"><strong>' + esc(l === 'th' ? 'ขอบคุณที่สนใจครับ' : 'Thank you for reading') + '</strong> · ' + esc(p.email) + '</p>' +
   '</section>';
   root.innerHTML = printBar('portfolio.html') + cover + C.cases.map(portfolioCaseHtml).join('') + others;
   bindPrintBar(root);

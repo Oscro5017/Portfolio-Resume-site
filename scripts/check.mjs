@@ -58,6 +58,7 @@ run('thEnParity', () => {
   need(Array.isArray(C.cases), 'cases not array');
   C.cases.forEach((_, i) => {
     for (const k of ['title', 'role', 'summary', 'problem', 'design', 'build', 'result']) paths.push(['cases', i, k]);
+    for (const k of ['problem', 'design', 'result']) paths.push(['cases', i, 'brief', k]);
   });
   need(Array.isArray(C.otherWorks), 'otherWorks not array');
   C.otherWorks.forEach((_, i) => paths.push(['otherWorks', i, 'desc']));

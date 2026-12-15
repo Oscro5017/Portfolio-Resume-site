@@ -49,6 +49,12 @@ window.CONTENT = {
         th: 'สถานะ: SRS 1.0 เสร็จ โค้ดทุกโมดูลหลักครบ ทดลองติดตั้งบน Raspberry Pi แล้ว ยังไม่เปิดใช้จริงที่ฟาร์ม และยังไม่มี CI',
         en: 'Status: SRS 1.0 complete and all main modules coded; trial-installed on a Raspberry Pi. Not yet in use at the farm, and no CI yet.'
       },
+      // Short lines for the Portfolio PDF only; the full story is above.
+      brief: {
+        problem: { th: 'เจ้าของฟาร์มผักไฮโดรโปนิกส์ต้องการจัดการการปลูก คลัง การขาย และรายรับรายจ่ายจากมือถือและเว็บ', en: 'The farm owner wanted to manage growing, stock, sales and money from mobile and web.' },
+        design: { th: 'ออกแบบใน Figma ทั้งหน้าจอเว็บหลัก 00-21 และ flow ย่อย p01-p30 มีธีมสว่างและมืด', en: 'Designed in Figma: main web screens 00-21 and sub-flows p01-p30, light and dark themes.' },
+        result: { th: 'โค้ดทุกโมดูลหลักครบ ทดลองติดตั้งบน Raspberry Pi แล้ว ยังไม่เปิดใช้จริง และยังไม่มี CI', en: 'All main modules coded and trial-installed on a Raspberry Pi. Not yet in use, no CI yet.' }
+      },
       stack: ['React', 'Vite', 'Tailwind', 'Chart.js', 'Flutter', 'FastAPI', 'SQLAlchemy', 'SQLite', 'pytest', 'Vitest', 'Figma'],
       images: ['assets/erp-01.png', 'assets/erp-02.png'],
       links: {
@@ -83,6 +89,12 @@ window.CONTENT = {
         th: 'แอปทำงานครบทั้งโหมดผู้ใช้และโหมดผู้ดูแลระบบ เคยนำเสนอต่อคณะกรรมการ แต่ยังไม่ได้นำไปใช้จริง ชำระเงินและใบเสร็จเป็นระบบจำลอง ไม่มีการตัดเงินจริง',
         en: 'A complete, working app with a user mode and an admin mode; presented to a committee, but not used in real life. Checkout and receipt are simulated, with no real payment.'
       },
+      // Short lines for the Portfolio PDF only; the full story is above.
+      brief: {
+        problem: { th: 'ให้ผู้ใช้ลองวางเฟอร์นิเจอร์ในห้องจริงผ่าน AR ก่อนสั่งซื้อ', en: 'Let users try furniture in their own room with AR before ordering.' },
+        design: { th: 'หน้าจอเรียงตามขั้นตอน: แคตตาล็อก โมเดล 3D สแกนห้อง ตะกร้าและงบประมาณ ชำระเงิน', en: 'Screens follow the steps: catalog, 3D view, room scan, cart and budget, checkout.' },
+        result: { th: 'แอปทำงานครบ เคยนำเสนอต่อคณะกรรมการ ยังไม่ได้ใช้จริง และการชำระเงินเป็นระบบจำลอง', en: 'A complete, working app, presented to a committee. Not used in real life; payment is simulated.' }
+      },
       stack: ['Flutter', 'Dart', 'Provider', 'GoRouter'],
       images: ['assets/ar-furniture-01.png', 'assets/ar-furniture-02.png'],
       links: { github: 'https://github.com/Oscro5017/Flutter-AR-MiniProject' }
@@ -113,6 +125,12 @@ window.CONTENT = {
       result: {
         th: 'โค้ด backend, แอป Agent บนเดสก์ท็อป และ admin panel อยู่ในรีโปบน GitHub',
         en: 'The code for the backend, the Agent desktop app and the admin panel is in the GitHub repo.'
+      },
+      // Short lines for the Portfolio PDF only; the full story is above.
+      brief: {
+        problem: { th: 'Supervisor ต้องเห็นสถานะ Agent ทุกคนและส่งข้อความได้ ส่วน Agent ต้องตั้งสถานะและอ่านข้อความ', en: 'Supervisors need every agent\'s status and messaging; agents set a status and read messages.' },
+        design: { th: 'แยกหน้าจอตามบทบาท: การ์ดสรุปสถานะฝั่ง Supervisor และเลย์เอาต์แนวตั้งฝั่ง Agent', en: 'Separate screens per role: status cards for the Supervisor, a portrait layout for the Agent.' },
+        result: { th: 'โค้ด backend, แอป Agent และ admin panel อยู่ในรีโปบน GitHub', en: 'Code for the backend, Agent app and admin panel is on GitHub.' }
       },
       stack: ['Figma', 'React', 'Electron', 'Node.js', 'Express', 'Socket.io', 'MongoDB', 'SQLite'],
       images: ['assets/wallboard-01.jpg', 'assets/wallboard-02.jpg'],
