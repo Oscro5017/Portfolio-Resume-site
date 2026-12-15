@@ -180,3 +180,6 @@ a { color: var(--accent-ink); text-decoration: none; }
   .sheet.p-others { padding-top: 2mm; }
   :lang(th) .p-others h2 { line-height: 1.7; }
 }
+
+/* The resume is printed by recruiters: plain white paper, teal only on headings and rules. */
+:root.doc-resume { --bg: #fff; }
